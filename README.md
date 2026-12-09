@@ -101,6 +101,12 @@ An additional observation: multiple near-simultaneous advertisements within a sh
 - Turn off Bluetooth when not in use.
 - Adjust preferences under *Settings -> Google -> Devices & sharing -> Devices*.
 
+## Related work & novelty note
+
+To my knowledge, the specific behavior documented here — GMS's Fast Pair anti-spoofing / notification-blocking state being keyed to the BLE MAC address and reset by MAC rotation on Android 15/16 — is not written up as a named public finding. I make **no claim of being "first."** The broader BLE / Fast Pair notification-spam space is well explored (e.g. Flipper Zero BLE spam, the `Bluetooth-LE-Spam` Android app, and WillyJL's / jb0x168's analyses), and Google classified this report as a known-class nuisance (*Infeasible*), which suggests the behavior is already understood on their side. The value here is a clean, reproducible write-up on current Android 15/16 + GMS versions, done under responsible disclosure.
+
+This is also **distinct from WhisperPair** (Black Hat Asia 2026), a separate and higher-severity Fast Pair flaw on the **accessory (Provider) side** — accessories accepting pairing requests when not in pairing mode, enabling forced pairing / keystroke injection. This write-up concerns the **phone (GMS/Seeker) side** and is availability / spoofing-level only.
+
 ## Disclosure timeline
 
 - **9 Dec 2026** — Reported privately to Google VRP (Mobile VRP), Issue 595063905.
@@ -112,3 +118,4 @@ An additional observation: multiple near-simultaneous advertisements within a sh
 - Google Fast Pair developer documentation — developers.google.com/nearby/fast-pair
 - Bluetooth Core Specification (GATT, LE Advertising) — bluetooth.com
 - CWE-290 (Authentication Bypass by Spoofing), CWE-345, CWE-799 — cwe.mitre.org
+- WhisperPair (distinct, accessory-side Fast Pair flaw) — Black Hat Asia 2026
